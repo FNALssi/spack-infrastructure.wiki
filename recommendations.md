@@ -10,7 +10,7 @@ Summary:
 | building | 255 |  
 | use | 0 | 
 
-Another common case is service development/deployment Spack instances, where we may have additional packages and recipes not found in our usual spack distributions.  Any custom packages for these instances should still be built in a separate spack instance with padding, and installed in the actual service development/production instances via a buildcache which is distinct from the stock buildcache areas, so that the packages don't cause confusion with users who don't have the recipe repositories for them.  Then service developers can add the spack recipe repository and the buildcache of packages built with those recipes to their Spack instances.
+Another common case is service development/deployment Spack instances, where we may have additional packages and recipes not found in our usual spack distributions.  Any custom packages for these instances should still be built in a separate spack instance with padding, and installed in the actual service development/production instances via a buildcache which is distinct from the stock buildcache areas, so that the packages don't cause confusion with users who don't have the recipe repositories for them.  Then service developers can add the spack recipe repository **and **the buildcache of packages built with those recipes to their Spack instances.
 This way we have a way to reproduce the production/development environments exactly. 
 
 # Use of environments
