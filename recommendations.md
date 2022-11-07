@@ -18,7 +18,7 @@ This way we have a way to reproduce the production/development environments exac
 Spack provides environments for providing easy access to a specific subset of software; we recommend people 
 
 - use named environments with useful names "myexperiment_reco_production_2022-08-01" or "service_production_v3_4"
-- keep track of current/preferred environments with symlinks like "myexperement_reco_production_current".  (should we recommend this? I believe this works currently, but you have to add the symlinks by hand...) This allows "instant" switching of preferred versions.
+- keep track of current/preferred environments with symlinks like "myexperiment_reco_production_current".  (should we recommend this? I believe this works currently, but you have to add the symlinks by hand...) This allows "instant" switching of preferred versions.
 - People can use the spec.yaml file for an environment to generate a new environment for a new version, etc.
 
 
