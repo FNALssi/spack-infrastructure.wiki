@@ -30,7 +30,12 @@ Sample session:
     ==> 2 installed packages
 
    $ spack buildcache list -al gcc
+   ==> 3 cached builds.
+   -- linux-scientific7-x86_64 / gcc@4.8.5 -------------------------
+   3qoagel gcc@8.2.0  rds64a3 gcc@9.3.0  thfxg6n gcc@12.2.0
+
    $ spack buildcache install -oa /thfxg6n 
+   ...
 
 ```
 
