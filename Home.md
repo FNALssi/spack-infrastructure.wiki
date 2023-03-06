@@ -16,3 +16,21 @@ The current recommendation is to use our bootstrap script to install spack, for 
 * Get a cup of coffee or your favorite beverage
 * source setup-env.sh 
 
+Sample session:
+```
+   $ wget https://github.com/FNALssi/spack-infrastructure/raw/v2.19.0_release/bin/bootstrap
+   $ sh bootstrap > /tmp/bootstrap.out
+   $ source setup-env.sh
+   $ spack find
+   -- linux-scientific7-x86_64 / gcc@4.8.5 -------------------------
+   patchelf@0.13.1
+
+   -- linux-scientific7-x86_64_v2 / gcc@4.8.5 ----------------------
+   spack-infrastructure@v2.19.00
+    ==> 2 installed packages
+
+   $ spack buildcache list -al gcc
+   $ spack buildcache install -oa /thfxg6n 
+
+```
+
