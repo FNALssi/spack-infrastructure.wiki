@@ -11,7 +11,7 @@ The current recommendation is to use our bootstrap script to install spack, for 
 * fetch a release branch of our bootstrap script with wget or curl, one of
     * [v2.19.0.fermi](https://github.com/FNALssi/spack-infrastructure/raw/v2.19.0_release/bin/bootstrap)
     * [v2_17_01](https://github.com/FNALssi/spack-infrastructure/raw/v2_17_01_fix/bin/bootstrap)
-    * [v_17_01_hotfix](https://github.com/FNALssi/spack-infrastructure/raw/v2_17_01_hotfixes/bin/bootstrap)
+    * [v2_17_01_hotfix](https://github.com/FNALssi/spack-infrastructure/raw/v2_17_01_hotfixes/bin/bootstrap)
 * run "bootstrap.sh" 
 * Get a cup of coffee or your favorite beverage
 * source setup-env.sh 
