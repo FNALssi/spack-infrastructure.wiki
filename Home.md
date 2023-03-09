@@ -19,7 +19,11 @@ The current recommendation is to use our bootstrap script to install spack, for 
 Sample session:
 ```
    $ wget https://github.com/FNALssi/spack-infrastructure/raw/v2.19.0_release/bin/bootstrap
-   $ sh bootstrap > /tmp/bootstrap.out 2>&1
+   $ bash ./bootstrap
+   Putting detail log in /tmp/bootstrap32512.log
+   Cloning FNALssi spack-infrastructure repository          
+   Setting up spack         
+   Finding compilers           
    $ source setup-env.sh
    $ spack find
    -- linux-scientific7-x86_64 / gcc@4.8.5 -------------------------
