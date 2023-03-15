@@ -57,6 +57,7 @@ Continuing with our hypothetical "Hypot" experiment, this looks like:
 
 ```
 $ source /cvmfs/hypot.opensciencegrid.org/packages/setup-env.sh
+$ cvmfs_server transaction hypot.opensciencegrid.org
 $ spack buildcache list -al gcc
 ==> 3 cached builds.
 -- linux-scientific7-x86_64 / gcc@4.8.5 -------------------------
@@ -77,8 +78,9 @@ $ spack concretize --reuse
 ...
 $ spack install
 ...
+$ cvmfs_server publish hypot.opensciencegrid.org
 ```
-And we have a new spack environment for the v3_11_07 hypotcode.  One could of course add other packages as well to that environment, like emacs text editors or texlive, etc.
+And we have a new spack environment for the v3_11_07 hypotcode.  One could of course add other packages as well to that environment, like emacs text editors or texlive, etc.  Of course, for areas not in cvmfs, you would not need the `cvmfs_server` commands.
 
 ### Building packages for distribution
 
@@ -128,6 +130,28 @@ $ spack buildcache create -d /scratch/wherever hypotcode@1.1
 $ cd /scratch/wherever
 $ scp -r build_cache products@fifeutilgpvm01:/spack_cache/
 $ ssh products@fifeutilgpvm01.fnal.gov sh /spack_cache/.mkindex.html
+```
+
+### Setting up an end-user instance
+
+To initially setup the spack area for an end-user package area (i.e. for a cvmfs )
+```
+mkdir -p /hypot/app/users/$USER/my_packages
+wget https://raw.githubusercontent.com/FNALssi/spack-infrastructure/master/bin/bootstrap
+sh bootstrap
+. /hypot/app/users/$USER/my_packages/setup-env.sh
+...
+
+### Creating a Build Spack Instance
+
+To create a Spack area with directory padding enabled for building packages you want to distribute via the binary-cache is
+basically the same procedure, except to pass a `--with-padding` flag to the bootstrap script.
+
+```
+mkdir -p /hypot/app/users/$USER/my_packages
+wget https://raw.githubusercontent.com/FNALssi/spack-infrastructure/master/bin/bootstrap
+sh bootstrap --with-padding
+. /hypot/app/users/$USER/my_packages/setup-env.sh
 ```
 
 ### Maintaining binary compatability
