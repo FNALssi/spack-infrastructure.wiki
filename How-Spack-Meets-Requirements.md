@@ -1,15 +1,16 @@
 
 # Division Requirements list
 
-• An experiment will have instructions re. how to setup a Spack runtime environment. These instructions will include:
-	• How to setup the environment in a grid or interactive context.
-	• How to use UPS products as Spack packages within a Spack environment.
-• A user will be able to invoke a command that installs a set of Spack packages in a Spack package area. This will include:
-	• Instructions for how to install pre-built packages from a buildcache.
- 	• The ability to maintain version/binary compatibility with other installations of a particular release of software distribution.
-	• The ability to install packages into a user-writable Spack package area while continuing to rely on already -- installed packages in one or more centrally installed areas.
-• A release manager will be able to assemble and deploy the Spack equivalent of a UPS "distribution" being assured that users installing the same distribution on other machines will be able to install consistent and binary-compatible environments.
-• A developer of individual packages (e.g. art, larcoreobj, icarusalg, etc.) or groups thereof will be able to develop their package in an appropriately setup Spack development environment, relying on dependencies installed in their own or other Spack package areas while maintaining a consistent collection of binaries.
+1. An experiment will have instructions re. how to setup a Spack runtime environment. These instructions will include:
+	* How to setup the environment in a grid or interactive context.
+	* How to use UPS products as Spack packages within a Spack environment.
+
+2.  A user will be able to invoke a command that installs a set of Spack packages in a Spack package area. This will include:
+	* Instructions for how to install pre-built packages from a buildcache.
+ 	* The ability to maintain version/binary compatibility with other installations of a particular release of software distribution.
+	* The ability to install packages into a user-writable Spack package area while continuing to rely on already -- installed packages in one or more centrally installed areas.
+3. A release manager will be able to assemble and deploy the Spack equivalent of a UPS "distribution" being assured that users installing the same distribution on other machines will be able to install consistent and binary-compatible environments.
+4.  A developer of individual packages (e.g. art, larcoreobj, icarusalg, etc.) or groups thereof will be able to develop their package in an appropriately setup Spack development environment, relying on dependencies installed in their own or other Spack package areas while maintaining a consistent collection of binaries.
 
 # How To
 
