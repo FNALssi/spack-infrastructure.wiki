@@ -161,6 +161,10 @@ sh bootstrap --with-padding
 As previously mentioned, to make sure we can install binary pacakges, we are standardizing on a padding_depth of 255 in
 Spack instances used to build binary packages for distribution on the build caches.  If you don't do this, you may get a package
 that won't install in, say, /cvmfs where the install directory paths may be longer than where you built your package.
+Using a particular standard padding_depth also means that you can install other binary packages into your Spack instance because 
+the install path length is (exactly) the same as where the other binary package was built.  If instead you set your padding_depth
+to, say 1000, packages you built could be installed elsewhere, but the binary packages already in the path couldn't be installed in
+your instance, because the paths in those binaries would be too short.
 
 If you want to reproduce a given build, the best way to go about it, assuming the original build was done in a Spack environment, is to use the spec.lock file from the original environment, and build it in a new environment.
 Lets say you want to recompile the exact versions of software in an environment in CVMFS:
