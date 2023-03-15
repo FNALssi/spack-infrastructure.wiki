@@ -137,7 +137,7 @@ $ ssh products@fifeutilgpvm01.fnal.gov sh /spack_cache/.mkindex.html
 To initially setup the spack area for an end-user package area (i.e. for a cvmfs )
 ```
 mkdir -p /hypot/app/users/$USER/my_packages
-wget https://raw.githubusercontent.com/FNALssi/spack-infrastructure/master/bin/bootstrap
+wget https://raw.githubusercontent.com/FNALssi/spack-infrastructure/v2.19.0_release/bin/bootstrap
 sh bootstrap
 . /hypot/app/users/$USER/my_packages/setup-env.sh
 ```
@@ -149,7 +149,7 @@ basically the same procedure, except to pass a `--with-padding` flag to the boot
 
 ```
 mkdir -p /hypot/app/users/$USER/my_packages
-wget https://raw.githubusercontent.com/FNALssi/spack-infrastructure/master/bin/bootstrap
+wget https://raw.githubusercontent.com/FNALssi/spack-infrastructure/v2.19.0_release/bin/bootstrap
 sh bootstrap --with-padding
 . /hypot/app/users/$USER/my_packages/setup-env.sh
 ```
