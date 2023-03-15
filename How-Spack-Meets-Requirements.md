@@ -1,7 +1,7 @@
 
 Note that this document is a Draft, and command sequences in this document still need to be tested and validated.
 
-# Division Requirements list
+# Requirements list
 
 1. An experiment will have instructions re. how to setup a Spack runtime environment. These instructions will include:
 	* How to setup the environment in a grid or interactive context.
