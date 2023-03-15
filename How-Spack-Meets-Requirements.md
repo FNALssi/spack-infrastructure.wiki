@@ -1,4 +1,6 @@
 
+Note that this document is a Draft, and command sequences in this document still need to be tested and validated.
+
 # Division Requirements list
 
 1. An experiment will have instructions re. how to setup a Spack runtime environment. These instructions will include:
@@ -100,8 +102,61 @@ $ cd /scratch/wherever
 $ scp -r build_cache products@fifeutilgpvm01:/spack_cache/
 $ ssh products@fifeutilgpvm01.fnal.gov sh /spack_cache/.mkindex.html
 ```
-Note that rather than do the long sequence of `spack add` commands above, one could also copy the spec.yaml file from a previous such environment, and edit the versions, etc. and then do the concretize and install steps.
+Note that rather than do the long sequence of `spack add` commands above, one could also copy the spec.yaml file from a previous such environment, and edit the file to change versions, etc. and then do the concretize and install steps.
+
+### Converting existing UPS packages for distribution
+
+If you have access to a UPS package area, you can use our spack-infrastructure package's ups_to_spack tool to convert 
+them to Spack packages.    If you then get the recipe thus generated added to the general ups_to_spack repository (if it isn't already), you can distribute that package into the buildcache for installation elsewhere.   Note that if you want to install an old ups package in a single Spack area and not redistribute it, then the later steps of this example are not required, just running ups_to_spack should be sufficient.
+```
+$ . /local/build1/setup-env.sh
+$ spack load spack-infrastructure
+$ . /local/ups/wherever/setups
+$ ups list -aK+ hypotcode 
+"hypotcode" "v1_1" "NULL" "" "" 
+"hypotcode" "v1_2" "NULL" "" "current" 
+$ ups_to_spack hypotcode v1_1
+...
+$ spack cd --package-dir ups_to_spack.hypotcode
+$ git checkout -b "add_hypotcode"
+$ git add package.py
+$ git commit -am "adding hypotcode to ups_to_spack repo"
+$ git push
+$ # make pull request on ups_to_spack
+$ spack buildcache create -d /scratch/wherever hypotcode@1.1
+...
+$ cd /scratch/wherever
+$ scp -r build_cache products@fifeutilgpvm01:/spack_cache/
+$ ssh products@fifeutilgpvm01.fnal.gov sh /spack_cache/.mkindex.html
+```
+
+### Maintaining binary compatability
+
+When you want to 
 
 ### Specialized Spack instances
 
 What if you want to start from the regular experiment package area base, but have a few different packages of your own?
+You can make a "chained" spack instance, or a sub_spack, and install new or different software in your chained instance.
+```
+$ . /cvmfs/hypot.opensciencegrid.org/packages/setup-env.sh
+$ spack load spack-infrastructure 
+$ make_subspack --with-padding /cvmfs/hypot.opensciencegrid.org/packages /hypot/app/users/$USER/my_packages
+...
+$ . /hypot/app/users/$USER/my_packages/setup-env.sh
+$ spack env list
+hypotcode_current  hypotcode_calibration hypotcode_nightly hypotcode_v1_2_3 ...
+$ spack env create my_hypotcode
+$ spack cd --env hypotcode_current
+$ cp spec.yaml /tmp/myspec.yaml
+$ spack cd --env my_hypotcode
+$ cp /tmp/myspec.yaml spec.yaml
+$ vi spec.yaml   # edit versions of one or two packages
+$ spack activate my_hypotcode
+$ spack concretize --reuse
+$ spack install
+```
+Spack will now install any needed new versions in your /hypot/app/users/$USER/my_packages area, but use the existing packages from CVMFS wherever possible.
+
+
+
