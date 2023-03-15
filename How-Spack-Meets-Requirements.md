@@ -1,5 +1,5 @@
 
-Note that this document is a Draft, and command sequences in this document still need to be tested and validated.
+Note that this document is a Draft, and command sequences in this document still need to be  validated.
 
 # Requirements list
 
@@ -137,6 +137,7 @@ $ ssh products@fifeutilgpvm01.fnal.gov sh /spack_cache/.mkindex.html
 To initially setup the spack area for an end-user package area (i.e. for a cvmfs )
 ```
 mkdir -p /hypot/app/users/$USER/my_packages
+cd /hypot/app/users/$USER/my_packages
 wget https://raw.githubusercontent.com/FNALssi/spack-infrastructure/v2.19.0_release/bin/bootstrap
 sh bootstrap
 . /hypot/app/users/$USER/my_packages/setup-env.sh
@@ -149,6 +150,7 @@ basically the same procedure, except to pass a `--with-padding` flag to the boot
 
 ```
 mkdir -p /hypot/app/users/$USER/my_packages
+cd /hypot/app/users/$USER/my_packages
 wget https://raw.githubusercontent.com/FNALssi/spack-infrastructure/v2.19.0_release/bin/bootstrap
 sh bootstrap --with-padding
 . /hypot/app/users/$USER/my_packages/setup-env.sh
@@ -156,7 +158,11 @@ sh bootstrap --with-padding
 
 ### Maintaining binary compatability
 
-When you want to reproduce a given build as closely as possible, the best way to go about it, assuming the original build was done in a Spack environment, is to use the spec.lock file from the original environment, and build it in a new environment.
+As previously mentioned, to make sure we can install binary pacakges, we are standardizing on a padding_depth of 255 in
+Spack instances used to build binary packages for distribution on the build caches.  If you don't do this, you may get a package
+that won't install in, say, /cvmfs where the install directory paths may be longer than where you built your package.
+
+If you want to reproduce a given build, the best way to go about it, assuming the original build was done in a Spack environment, is to use the spec.lock file from the original environment, and build it in a new environment.
 Lets say you want to recompile the exact versions of software in an environment in CVMFS:
 
 ```
