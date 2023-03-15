@@ -140,7 +140,7 @@ mkdir -p /hypot/app/users/$USER/my_packages
 wget https://raw.githubusercontent.com/FNALssi/spack-infrastructure/master/bin/bootstrap
 sh bootstrap
 . /hypot/app/users/$USER/my_packages/setup-env.sh
-...
+```
 
 ### Creating a Build Spack Instance
 
