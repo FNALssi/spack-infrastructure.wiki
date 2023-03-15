@@ -132,9 +132,22 @@ $ ssh products@fifeutilgpvm01.fnal.gov sh /spack_cache/.mkindex.html
 
 ### Maintaining binary compatability
 
-When you want to 
+When you want to reproduce a given build as closely as possible, the best way to go about it, assuming the original build was done in a Spack environment, is to use the spec.lock file from the original environment, and build it in a new environment.
+Lets say you want to recompile the exact versions of software in an environment in CVMFS:
 
-### Specialized Spack instances
+```
+$ . /cvmfs/hypot.opensciencegrid.org/packages/setup-env.sh
+$ spack env list
+hypotcode_current  hypotcode_calibration hypotcode_nightly hypotcode_v1_2_3 ...
+$ spack cd --env hypotcode_calibration
+$ cp spack.lock /tmp/myspack.lock
+$ . /hypot/app/users/$USER/packages/setup-env.sh
+$ spack env create my_calibration /tmp/myspack.lock
+$ spack install --no-cache
+```
+Or if you want to take as many exact packages as possible from the build-cache, you would do the same as above, without the `--no-cache` option.
+
+### Spack "test-release" style instances
 
 What if you want to start from the regular experiment package area base, but have a few different packages of your own?
 You can make a "chained" spack instance, or a sub_spack, and install new or different software in your chained instance.
@@ -159,4 +172,51 @@ $ spack install
 Spack will now install any needed new versions in your /hypot/app/users/$USER/my_packages area, but use the existing packages from CVMFS wherever possible.
 
 
+## Release Management
+
+Using Spack environments, release managers can build a distribution of software, add all the packages to a build cache, and collect the spack.lock file from the environment. Then that spack.lock file can be used to recreate that environment in other spack instances.
+
+```
+$ . /cvmfs/hypot.opensciencegrid.org/packages/setup-env.sh
+$ spack env list
+hypotcode_current  hypotcode_calibration hypotcode_nightly hypotcode_v1_2_3 ...
+$ spack cd --env hypotcode_calibration
+$ scp spack.lock remotehost.some.where:/tmp/myspack.lock
+$ ssh remotehost.some.where
+$ . /local/spack/packages/setup-env.sh
+$ spack env create hypotcode_calibration /tmp/myspack.lock
+```
+
+## Developing Packages With `spack develop`
+
+You can use spack develop to have local checked-out copies of package's sources  in a spack environment to develop the software.
+Running `spack install` will rebuild the packages from the checked-out source code, and install it. So if you setup a chained
+spack instance, you can build the packages you're developing, and the intervening dependencies, in your chained instance.
+
+
+```
+$ . /cvmfs/hypot.opensciencegrid.org/packages/setup-env.sh
+$ spack load spack-infrastructure 
+$ make_subspack --with-padding /cvmfs/hypot.opensciencegrid.org/packages /hypot/app/users/$USER/my_packages
+...
+$ . /hypot/app/users/$USER/my_packages/setup-env.sh
+$ spack env list
+hypotcode_current  hypotcode_calibration hypotcode_nightly hypotcode_v1_2_3 ...
+$ spack env create my_hypotcode
+$ spack cd --env hypotcode_current
+$ cp spec.yaml /tmp/myspec.yaml
+$ spack cd --env my_hypotcode
+$ cp /tmp/myspec.yaml spec.yaml
+$ vi spec.yaml   # edit versions  of hypotcode, art to be @develop
+$ spack develop hypotcode@develop
+$ spack develop art@develop
+$ spack concretize --reuse
+$ spack install
+$ spack cd --env my_hypotcode
+$ ls
+art    hypotcode   spack.lock  spack.yaml
+$ vi art/art/Framework/Art/artapp.cc
+$ vi hypotcode/hypotcode/foo.cc
+$ spack install
+```
 
